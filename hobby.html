@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hobby Selection - Bootstrap</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  .hobby-card {
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .hobby-card:hover {
+    transform: scale(1.05);
+  }
+
+  .selected {
+    background-color: #198754 !important;
+    color: white;
+  }
+</style>
+</head>
+
+<body class="bg-light">
+
+<div class="container text-center mt-5">
+  <h2 class="mb-4">Select Your Hobbies</h2>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card hobby-card p-3" onclick="toggleHobby(this)">
+        🎨 Drawing
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card hobby-card p-3" onclick="toggleHobby(this)">
+        🎵 Music
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card hobby-card p-3" onclick="toggleHobby(this)">
+        ⚽ Sports
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card hobby-card p-3" onclick="toggleHobby(this)">
+        📚 Reading
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card hobby-card p-3" onclick="toggleHobby(this)">
+        🎮 Gaming
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card hobby-card p-3" onclick="toggleHobby(this)">
+        ✈️ Traveling
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary mt-4" onclick="showHobbies()">
+    Show Selected Hobbies
+  </button>
+
+  <div id="result" class="mt-3 fw-bold"></div>
+</div>
+
+<script>
+  function toggleHobby(element) {
+    element.classList.toggle("selected");
+  }
+
+  function showHobbies() {
+    const selected = document.querySelectorAll(".selected");
+    let hobbies = [];
+
+    selected.forEach(item => {
+      hobbies.push(item.innerText.trim());
+    });
+
+    const result = document.getElementById("result");
+
+    if (hobbies.length > 0) {
+      result.innerText = "Your hobbies: " + hobbies.join(", ");
+    } else {
+      result.innerText = "No hobbies selected!";
+    }
+  }
+</script>
+
+</body>
+</html>
